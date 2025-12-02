@@ -3,7 +3,7 @@ import axios from 'axios';
 const baseUrl =
   import.meta.env.MODE === 'production'
     ? 'https://phonebook-backend-r5w8.onrender.com/api/persons'
-    : 'http://localhost:3001/api/persons'
+    : '/api/persons'
 
 const getAll = () => {
   return axios.get(baseUrl).then(response => response.data)
