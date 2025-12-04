@@ -1,30 +1,19 @@
-import axios from 'axios';
+import axios from 'axios'
 
 const baseUrl =
   import.meta.env.MODE === 'production'
-    ? 'https://phonebook-backend-r5w8.onrender.com/api/persons'
-    : '/api/persons'
+    ? '/api/persons'                       // cuando usamos el build
+    : 'http://localhost:3001/api/persons'  // cuando usamos Vite (5173)
 
-const getAll = () => {
-  return axios.get(baseUrl).then(response => response.data)
-}
+const getAll = () => axios.get(baseUrl).then(res => res.data)
 
-const create = (newPerson) => {
-  return axios.post(baseUrl, newPerson).then(response => response.data)
-}
+const create = (newPerson) =>
+  axios.post(baseUrl, newPerson).then(res => res.data)
 
-const update = (id, updatedPerson) => {
-  return axios.put(`${baseUrl}/${id}`, updatedPerson).then(response => response.data)
-}
+const update = (id, updatedPerson) =>
+  axios.put(`${baseUrl}/${id}`, updatedPerson).then(res => res.data)
 
-const remove = (id) => {
-  return axios.delete(`${baseUrl}/${id}`).then(response => response.data)
-}
+const remove = (id) =>
+  axios.delete(`${baseUrl}/${id}`).then(res => res.data)
 
-
-export default {
-  getAll,
-  create,
-  update,
-  remove,
-};
+export default { getAll, create, update, remove }

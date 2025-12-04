@@ -65,6 +65,7 @@ const App = () => {
 
   const[message,setMessage] = useState(null);
   const[messageType,setMessageType] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null)
 
   useEffect(() => {
    personService
@@ -86,34 +87,34 @@ const App = () => {
   }
 
   const addPerson = (event) => {
-    event.preventDefault();
+  event.preventDefault();
 
-    const personsNames = persons.map(person => person.name);
+  const personsNames = persons.map(person => person.name);
 
-    if (personsNames.includes(newName)) {
-      alert(`${newName} is already added to phonebook`);
-      return;
-    }
+  if (personsNames.includes(newName)) {
+    alert(`${newName} is already added to phonebook`);
+    return;
+  }
 
-    const newPersonObject = {
-      name: newName,
-      number: newNumber,
-    };
-
-    personService
-        .create(newPersonObject)
-        .then(returnedPerson => {
-          setPersons(persons.concat(returnedPerson));
-          setNewName('');
-          setNewNumber('');
-
-          setMessage(`Added${returnedPerson.name}`);
-          setMessageType('success');
-          setTimeout(()=>{
-            setMessage(null);
-          },5000);
-        });
+  const newPersonObject = {
+    name: newName,
+    number: newNumber,
   };
+
+  personService
+    .create(newPersonObject)      // ✅ aquí usamos newPersonObject
+    .then(returnedPerson => {
+      setPersons(persons.concat(returnedPerson));
+      setNewName('');
+      setNewNumber('');
+      setErrorMessage(null);
+    })
+    .catch(error => {
+      console.log(error.response?.data?.error || error.message);
+      setErrorMessage(error.response?.data?.error || 'Error creating person');
+      setTimeout(() => setErrorMessage(null), 5000);
+    });
+};
 
   const handleNameChange = (event) => {
     setNewName(event.target.value);
@@ -163,6 +164,12 @@ const App = () => {
     <div>
       <h2>Phonebook</h2>
       <Notification message={message} type={messageType}/>
+
+      {errorMessage && (
+      <div style={{ color: 'red', background: '#fdd', padding: '10px', marginBottom: '10px' }}>
+        {errorMessage}
+      </div>
+      )}
 
       <Filter filter={filter} onFilterChange={handleFilterChange} />
 
